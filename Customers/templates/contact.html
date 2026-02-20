@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="hero-wrap" style="background-image: url({% static "images/bg_1.jpg" %});">
+<div class="overlay"></div>
+<div class="container">
+<div class="row no-gutters slider-text d-flex align-itemd-end justify-content-center">
+<div class="col-md-9 ftco-animate text-center d-flex align-items-end justify-content-center">
+<div class="text">
+<p class="breadcrumbs mb-2"><span class="mr-2"><a href="{% url "home" %}">Home</a></span> <span>Contact</span></p>
+<h1 class="mb-4 bread">Contact us</h1>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section class="ftco-section contact-section bg-light">
+<div class="container">
+<div class="row d-flex mb-5 contact-info">
+<div class="col-md-12 mb-4">
+<h2 class="h3">Contact Information</h2>
+</div>
+<div class="w-100"></div>
+<div class="col-md-3 d-flex">
+<div class="info bg-white p-4">
+<p><span>Address:</span> 198 West 21th Street, Suite 721 New York NY 10016</p>
+</div>
+</div>
+<div class="col-md-3 d-flex">
+<div class="info bg-white p-4">
+<p><span>Phone:</span> <a href="tel://1234567920">+ 1235 2355 98</a></p>
+</div>
+</div>
+<div class="col-md-3 d-flex">
+<div class="info bg-white p-4">
+<p><span>Email:</span> <a href="/cdn-cgi/l/email-protection#bad3d4dcd5fac3d5cfc8c9d3cedf94d9d5d7"><span class="__cf_email__" data-cfemail="2f464149406f56405a5d5c465b4a014c4042">[email&#160;protected]</span></a></p>
+</div>
+</div>
+<div class="col-md-3 d-flex">
+<div class="info bg-white p-4">
+<p><span>Website</span> <a href="#">yoursite.com</a></p>
+</div>
+</div>
+</div>
+<div class="row block-9">
+<div class="col-md-6 order-md-last d-flex">
+    <form method="POST" class="bg-white p-5 contact-form">
+        {% csrf_token %}
+          <div class="form-group">
+            <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <input type="text" class="form-control" name="email" placeholder="Your Email" required>
+          </div>
+          <div class="form-group">
+            <input type="text" class="form-control" name="subject" placeholder="Subject" required>
+          </div>
+          <div class="form-form-group">
+            <textarea name="message" id="" cols="30" rows="7" class="form-control" placeholder="Message" required></textarea>
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary py-3 px-5">Send Message</button>
+          </div>
+          {% if message %}  <p class="alert alert-success">{{ message }}</p>
+          {% endif %}
+        </form>
+        
+</div>
+<div class="col-md-6 d-flex">
+    <div><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126851.03606698889!2d3.3053883807497786!3d6.50967387538476!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8ad5075e7367%3A0xe15ac0b07db08a37!2sRadisson%20Blu%20Anchorage%20Hotel%2C%20Lagos%2C%20V.I.!5e0!3m2!1sen!2sng!4v1716326604378!5m2!1sen!2sng" width="200%" height="600px" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+
+</div>
+</div>
+</div>
+</section>
+{% endblock content%}

@@ -1,0 +1,25 @@
+{% extends "forms-base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="ftco-section contact-section bg-light">
+  <div class="form-container">
+    <form method="POST" class="form-style">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="error-message">
+          <h3>
+              {% comment %} error message {% endcomment %}
+              {% for message in messages%}
+                  {{message}}
+              {% endfor %}
+          </h3>
+      </div>
+        <button type="Submit" class="btn btn-primary py-3 px-5">UPDATE</button>
+        <a href="{% url "password_reset" %}">FORGOT PASSWORD?</a>
+
+    </form>
+  </div>
+</section>
+{% endblock content%}

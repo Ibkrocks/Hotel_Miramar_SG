@@ -1,0 +1,60 @@
+{% extends "forms-base.html" %}
+{% load static %}
+
+
+
+{% block content %}
+
+    {% comment %} <h2>Login</h2>
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %} {% endcomment %}
+    <div class="form-container" >
+        <h2>Register your account</h2>
+                <form method="POST" action = "register" class="form-style">
+                    {% csrf_token %}
+    
+                    <input type="text" id="firstname" name="firstname" placeholder="First name" required>
+    
+                    <input type="text" id="lastname" name="lastname" placeholder="Last name" required>
+    
+    
+                    <input type="text" id="email" name="email" placeholder="Email" required>
+    
+                    <input type="text" id="username" name="username" placeholder="Username" required>
+    
+    
+                    <input type="password" id="password1" name="password1" placeholder="Password" required>
+    
+                    <input type="password" id="password2" name="password2" placeholder="Confirm password" required>
+    
+                    <div class="register-submit-login">
+                        <a href="{% url "login" %}">LOGIN HERE</a>
+                        <button type="Submit" class="btn btn-primary py-3 px-5">Register</button>
+
+                    </div>
+                    
+                </form>
+                <a href="{% url "home" %}">BACK HOME</a>
+                <div class="error-message">
+                    <h3>
+                        {% comment %} error message {% endcomment %}
+                        {% for message in messages%}
+                            {{message}}
+                        {% endfor %}
+                    </h3>
+                </div>
+            </div>
+            
+        
+               
+
+                
+            
+        </div>
+    
+    
+    
+
+
+{% endblock  %}

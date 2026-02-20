@@ -1,0 +1,18 @@
+{% extends "forms-base.html" %}
+{% load static %}
+
+
+{% block content %}
+<div class="form-container">
+    <div class="error-message">
+              <h3>
+                  {% for message in messages%}
+                      {{message}}
+                  {% endfor %}
+              </h3>    
+    </div>
+</div>
+
+{% endblock content %}
+
+
